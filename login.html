@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rizwan check</title>
+<meta name="theme-color" content="#fd9577">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --pad-x: clamp(12px, 4vw, 24px);
+    --card-pad-x: clamp(16px, 5.5vw, 28px);
+    --radius-card: clamp(24px, 7vw, 32px);
+    --radius-field: 14px;
+    --fs-title: clamp(22px, 6vw, 26px);
+    --fs-label: 14px;
+    --fs-btn: 16px;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+    min-height: 100%;
+    color-scheme: light;
+    background-color: #fd9577;
+  }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    color: #000;
+    background: transparent;
+    display: flex;
+    flex-direction: column;
+    padding:
+      max(20px, env(safe-area-inset-top))
+      max(var(--pad-x), env(safe-area-inset-right))
+      max(20px, env(safe-area-inset-bottom))
+      max(var(--pad-x), env(safe-area-inset-left));
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  .edge {
+    position: fixed;
+    left: 0;
+    right: 0;
+    pointer-events: none;
+    z-index: 1;
+  }
+  .edge-top {
+    top: 0;
+    height: calc(env(safe-area-inset-top, 0px) + 4px);
+    background: #fd9577;
+  }
+  .edge-bottom {
+    bottom: 0;
+    height: calc(env(safe-area-inset-bottom, 0px) + 4px);
+    background: #fd9577;
+  }
+
+  .page {
+    width: 100%;
+    max-width: 480px;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+  }
+
+  .logo-slot {
+    width: min(80%, 320px);
+    height: clamp(68px, 18vw, 108px);
+    margin: 0 auto clamp(16px, 4vw, 24px);
+    position: relative;
+  }
+  .logo {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  .logo-placeholder {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1.5px dashed #c7c7c7;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.35);
+    font-size: 13px;
+    font-weight: 500;
+    color: #8a8a8a;
+  }
+  .card {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.82);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    border-radius: var(--radius-card);
+    padding: 20px var(--card-pad-x) clamp(22px, 5vw, 30px);
+  }
+
+  h1 {
+    margin: 0 0 clamp(8px, 2vw, 14px);
+    text-align: center;
+    font-size: var(--fs-title);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1.15;
+  }
+
+  .tabs {
+    display: flex;
+    border-bottom: 1px solid #d9d9d9;
+    margin-bottom: 20px;
+  }
+  .tab {
+    flex: 1;
+    text-align: center;
+    padding: 10px 0 12px;
+    font-size: 15px;
+    font-weight: 600;
+    color: #8a8a8a;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    position: relative;
+  }
+  .tab.active {
+    color: #000;
+  }
+  .tab.active::after {
+    content: "";
+    position: absolute;
+    left: 20%;
+    right: 20%;
+    bottom: -1px;
+    height: 2px;
+    background: #000;
+  }
+
+  label {
+    display: block;
+    margin: 16px 0 6px;
+    font-size: var(--fs-label);
+    font-weight: 600;
+    line-height: 1.2;
+  }
+  label .req { color: #d93025; margin-left: 2px; }
+
+  .field { position: relative; }
+  input {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    height: 48px;
+    padding: 0 16px;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 400;
+    color: #000;
+    background: rgba(255, 255, 255, 0.75);
+    border: 1.5px solid #d4d4d4;
+    border-radius: var(--radius-field);
+    outline: none;
+    -webkit-appearance: none;
+    appearance: none;
+    transition: border-color .15s, box-shadow .15s;
+  }
+  input::placeholder { color: #6f6f6f; font-weight: 400; }
+  input:focus { border-color: #000; box-shadow: 0 0 0 3px rgba(0,0,0,.12); }
+  input.invalid { border-color: #d93025; }
+
+  .error {
+    min-height: 20px;
+    margin: 14px 0 0;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.35;
+    color: #d93025;
+    text-align: center;
+  }
+  .error:empty { min-height: 0; }
+
+  button.submit {
+    display: block;
+    width: 100%;
+    height: 50px;
+    margin-top: 20px;
+    font-family: inherit;
+    font-size: var(--fs-btn);
+    font-weight: 600;
+    color: #fff;
+    background: #000;
+    border: 0;
+    border-radius: var(--radius-field);
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: opacity .15s, transform .1s;
+  }
+  button.submit:hover { opacity: .88; }
+  button.submit:active { transform: scale(.99); }
+  button.submit:focus-visible { outline: 3px solid rgba(0,0,0,.35); outline-offset: 3px; }
+  button.submit:disabled { opacity: .6; cursor: wait; }
+
+  .disclaimer {
+    margin: 18px 0 0;
+    font-size: 12px;
+    line-height: 1.5;
+    color: #555;
+  }
+  .disclaimer a { color: #1a56db; text-decoration: underline; }
+
+  .divider {
+    border: none;
+    border-top: 1px solid #ddd;
+    margin: 18px 0 14px;
+  }
+
+  .back-link {
+    display: block;
+    text-align: left;
+    font-size: 14px;
+    color: #1a56db;
+    text-decoration: underline;
+  }
+
+  @media (max-height: 520px) {
+    body { padding-top: 12px; padding-bottom: 12px; }
+    .card { padding-top: 14px; padding-bottom: 16px; }
+    h1 { margin-bottom: 8px; }
+    .logo-slot { height: 50px; margin-bottom: 10px; }
+    label { margin: 10px 0 5px; }
+    input { height: 42px; }
+    button.submit { height: 44px; }
+  }
+
+  @media (min-width: 768px) {
+    .card { max-width: 480px; padding-top: 26px; padding-bottom: 34px; }
+    input { font-size: 16px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<div class="edge edge-top" aria-hidden="true"></div>
+<div class="edge edge-bottom" aria-hidden="true"></div>
+
+<main class="page">
+<form class="card" id="loginForm" novalidate>
+  <div class="logo-slot">
+    <div class="logo-placeholder" id="logoPlaceholder">Your logo</div>
+    <img class="logo" src="logo.png" alt="Company name"
+         onload="document.getElementById('logoPlaceholder').style.display='none'"
+         onerror="this.style.display='none'">
+  </div>
+  <h1>Rizwan check</h1>
+
+  <div class="tabs">
+    <button type="button" class="tab active" id="tabLogin">Jipazni</button>
+    <button type="button" class="tab" id="tabRegister">Register</button>
+  </div>
+
+  <label for="field_helleyna">Helleyna<span class="req">*</span></label>
+  <input type="text" id="field_helleyna" name="helleyna" required>
+
+  <label for="field_father">Father name<span class="req">*</span></label>
+  <input type="password" id="field_father" name="father_name" required>
+
+  <p class="error" id="error" role="alert"></p>
+
+  <button type="submit" class="submit" id="submitBtn">Submit</button>
+
+  <p class="disclaimer">
+    Three uses hCAPTCHA to keep our forms and users safe from fraud. hCAPTCHA may collect some personal or analytical data. To learn more please visit:
+    <a href="#">Privacy policy</a> and <a href="https://www.hcaptcha.com" target="_blank" rel="noopener">hCAPTCHA</a> website.
+  </p>
+
+  <hr class="divider">
+  <a href="#" class="back-link">&lt; Back to home</a>
+</form>
+</main>
+
+<script>
+  const field = document.getElementById('field_father');
+
+  const form = document.getElementById('loginForm');
+  const errorEl = document.getElementById('error');
+  const submitBtn = document.getElementById('submitBtn');
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    errorEl.textContent = '';
+    form.querySelectorAll('input').forEach(i => i.classList.remove('invalid'));
+
+    const helleyna = form.helleyna.value.trim();
+    const father = form.father_name.value.trim();
+
+    if (!helleyna || !father) {
+      if (!helleyna) form.helleyna.classList.add('invalid');
+      if (!father) field.classList.add('invalid');
+      errorEl.textContent = 'Please fill in all required fields.';
+      (!helleyna ? form.helleyna : field).focus();
+      return;
+    }
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Submitting...';
+
+    // TODO: replace with your real submit logic (API call, EmailJS, etc.)
+    setTimeout(() => {
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Submit';
+      alert('Submitted.');
+    }, 600);
+  });
+</script>
+</body>
+</html>
