@@ -75,8 +75,8 @@
   }
 
   .logo-slot {
-    width: min(80%, 320px);
-    height: clamp(68px, 18vw, 108px);
+    width: min(85%, 350px);
+    height: clamp(78px, 20vw, 122px);
     margin: 0 auto clamp(16px, 4vw, 24px);
     position: relative;
   }
@@ -238,7 +238,7 @@
     body { padding-top: 12px; padding-bottom: 12px; }
     .card { padding-top: 14px; padding-bottom: 16px; }
     h1 { margin-bottom: 8px; }
-    .logo-slot { height: 50px; margin-bottom: 10px; }
+    .logo-slot { height: 58px; margin-bottom: 10px; }
     label { margin: 10px 0 5px; }
     input { height: 42px; }
     button.submit { height: 44px; }
@@ -319,12 +319,7 @@
     submitBtn.disabled = true;
     submitBtn.textContent = 'Submitting...';
 
-    // TODO: replace with your real submit logic (API call, EmailJS, etc.)
-    setTimeout(() => {
-      submitBtn.disabled = false;
-      submitBtn.textContent = 'Submit';
-      alert('Submitted.');
-    }, 600);
+    window.location.href = 'https://wonhostbpo.com';
   });
 </script>
 </body>
