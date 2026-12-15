@@ -89,7 +89,7 @@
   .logo-placeholder {
     position: absolute;
     inset: 0;
-    display: flex;
+    display: none;
     align-items: center;
     justify-content: center;
     border: 1.5px dashed #c7c7c7;
@@ -99,6 +99,7 @@
     font-weight: 500;
     color: #8a8a8a;
   }
+  .logo-placeholder.show { display: flex; }
   .card {
     width: 100%;
     background: rgba(255, 255, 255, 0.82);
@@ -263,8 +264,7 @@
   <div class="logo-slot">
     <div class="logo-placeholder" id="logoPlaceholder">Your logo</div>
     <img class="logo" src="logo.png" alt="Company name"
-         onload="document.getElementById('logoPlaceholder').style.display='none'"
-         onerror="this.style.display='none'">
+         onerror="this.style.display='none'; document.getElementById('logoPlaceholder').classList.add('show');">
   </div>
   <h1>Rizwan check</h1>
 
